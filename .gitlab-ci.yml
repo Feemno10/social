@@ -1,0 +1,20 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  IMAGE_TAG: "172.16.39.193:5000/tect-book:latest"
+  DOCKER_TLS_CERTDIR: ""
+
+build_and_push:
+  stage: build
+  image: docker:latest
+
+  script:
+    - echo "Building Docker Image..."
+    - docker build -t $IMAGE_TAG .
+    - echo "Pushing to Registry Server..."
+    - docker push $IMAGE_TAG
+    
+  only:
+    - main
