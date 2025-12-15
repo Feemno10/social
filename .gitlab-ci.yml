@@ -3,7 +3,7 @@ stages:
   - deploy
 
 variables:
-  IMAGE_TAG: "172.16.39.193:5000/test-book:latest"
+  IMAGE_TAG: "172.16.39.193:5000/tect-book:latest"
   DOCKER_TLS_CERTDIR: ""
 
 build_and_push:
