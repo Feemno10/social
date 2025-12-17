@@ -1,12 +1,22 @@
-FROM node:20
+FROM node:20-alpine
 
 WORKDIR /app
 
+# Install production dependencies
 COPY package*.json ./
-RUN npm install
+RUN npm ci --only=production
 
+# Copy app source
 COPY . .
+
+# Create a non-root user and give ownership
+RUN addgroup -S app && adduser -S -G app app \
+	&& chown -R app:app /app
+
+USER app
+
+ENV NODE_ENV=production
 
 EXPOSE 3001
 
-CMD ["npm", "start"]
+CMD ["node", "app.js"]
