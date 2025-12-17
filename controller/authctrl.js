@@ -18,7 +18,7 @@ exports.register = async (req, res) => {
     // ตรวจสอบ password
     if (password !== confirm_password) {
         console.log("Password mismatch");
-        return res.status(400).json({ message: "Password mismatch" });
+        return res.status(400).json({ message: "Password mismatch" });  
     }
 
     try {
@@ -35,7 +35,7 @@ exports.register = async (req, res) => {
         console.log("Hashed password:", hashed);
 
         // ถ้ามีไฟล์ img_profile จาก multer
-        let img_profile = null;
+        let img_profile = null; 
         if (req.file) {
             img_profile = `/public/image/${req.file.filename}`;
             console.log("Uploaded file path:", img_profile);
